@@ -1,0 +1,18 @@
+{
+  "Loja1_dados_unificados": {
+    "RMSE": 948.1148412178894,
+    "MAE": 664.5889097447549,
+    "R2": 0.7462302998502751,
+    "features_count": 58,
+    "train_size": 990,
+    "test_size": 248
+  },
+  "Loja2_dados_unificados": {
+    "RMSE": 747.2889546466381,
+    "MAE": 517.0079351215978,
+    "R2": 0.7062276376228298,
+    "features_count": 58,
+    "train_size": 991,
+    "test_size": 248
+  }
+}

@@ -1,0 +1,39 @@
+# Climate Business Analytics API - Dependencies
+
+# FastAPI and web framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# Data processing
+pandas==2.2.0
+numpy==1.26.3
+
+# Validation and serialization
+pydantic==2.5.3
+
+# Date and time utilities
+python-dateutil==2.8.2
+
+# File handling
+aiofiles==23.2.1
+
+# HTTP client for testing
+httpx==0.26.0
+requests==2.31.0
+
+# Development and testing
+pytest==7.4.4
+pytest-asyncio==0.23.2
+
+# Environment management
+python-dotenv==1.0.0
+
+# Logging and monitoring
+python-json-logger==2.0.7
+
+# Optional: Data visualization (for API responses)
+plotly==5.18.0
+
+# Optional: Statistical analysis
+scipy==1.12.0
