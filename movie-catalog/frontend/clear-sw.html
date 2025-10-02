@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Service Worker</title>
+</head>
+<body>
+    <h1>Clearing Service Worker...</h1>
+    <div id="status">Working...</div>
+
+    <script>
+        async function clearServiceWorker() {
+            const statusDiv = document.getElementById('status');
+            
+            if ('serviceWorker' in navigator) {
+                try {
+                    const registrations = await navigator.serviceWorker.getRegistrations();
+                    statusDiv.innerHTML += `<br>Found ${registrations.length} service workers`;
+                    
+                    for (let registration of registrations) {
+                        await registration.unregister();
+                        statusDiv.innerHTML += `<br>Unregistered: ${registration.scope}`;
+                    }
+                    
+                    statusDiv.innerHTML += `<br><strong>All service workers cleared!</strong>`;
+                    statusDiv.innerHTML += `<br><a href="/">Go to main app</a>`;
+                    
+                } catch (error) {
+                    statusDiv.innerHTML += `<br>Error: ${error.message}`;
+                }
+            } else {
+                statusDiv.innerHTML += `<br>Service Worker not supported`;
+            }
+        }
+        
+        clearServiceWorker();
+    </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Catalog - SIMPLE</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .header {
+            background: #333;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .add-movie {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        #movies-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .debug {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎬 Movie Catalog - VERSÃO SIMPLES</h1>
+        <p>Teste de conectividade da API</p>
+    </div>
+
+    <div class="debug">
+        <strong>DEBUG INFO:</strong><br>
+        Current URL: <span id="current-url"></span><br>
+        API Base URL: /api<br>
+        <button onclick="testAPI()">TESTAR API AGORA</button>
+        <div id="debug-result"></div>
+    </div>
+
+    <div class="add-movie">
+        <h2>Adicionar Filme</h2>
+        <form id="movie-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="title">Título *</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="director">Diretor *</label>
+                    <input type="text" id="director" name="director" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="year">Ano *</label>
+                    <input type="number" id="year" name="year" min="1888" max="2030" required>
+                </div>
+                <div class="form-group">
+                    <label for="genre">Gênero *</label>
+                    <input type="text" id="genre" name="genre" required>
+                </div>
+                <div class="form-group">
+                    <label for="rating">Nota (0-10)</label>
+                    <input type="number" id="rating" name="rating" min="0" max="10" step="0.1">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="description">Descrição</label>
+                <textarea id="description" name="description" rows="3"></textarea>
+            </div>
+            <button type="submit">Adicionar Filme</button>
+        </form>
+    </div>
+
+    <div id="movies-container">
+        <h2>Carregando filmes...</h2>
+    </div>
+
+    <script>
+        // Set current URL
+        document.getElementById('current-url').textContent = window.location.href;
+        
+        // Test API function
+        async function testAPI() {
+            const debugResult = document.getElementById('debug-result');
+            debugResult.innerHTML = '<br>Testando API...';
+            
+            try {
+                console.log('Testing API...');
+                const response = await fetch('/api/movies');
+                console.log('API Response:', response);
+                
+                debugResult.innerHTML += `<br>Status: ${response.status} ${response.statusText}`;
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    debugResult.innerHTML += `<br>Data: ${JSON.stringify(data, null, 2)}`;
+                } else {
+                    debugResult.innerHTML += `<br>ERROR: ${response.status}`;
+                }
+            } catch (error) {
+                console.error('API Test Error:', error);
+                debugResult.innerHTML += `<br>FETCH ERROR: ${error.message}`;
+            }
+        }
+    </script>
+    <script src="script_simple.js"></script>
+</body>
+</html>
